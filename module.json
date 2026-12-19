@@ -1,0 +1,11 @@
+{
+  "id": "io.scadex.driver.modbus",
+  "name": "Modbus TCP Driver",
+  "version": "1.0.0",
+  "vendor": "scadex.io",
+  "license": "Apache-2.0",
+  "sdkVersion": "1.6",
+  "bundle": "core",
+  "runsInTrial": true,
+  "assembly": "Scadex.Modules.Modbus.dll"
+}

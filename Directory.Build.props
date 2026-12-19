@@ -1,0 +1,21 @@
+<Project>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Product>Scadex</Product>
+    <Company>scadex.io</Company>
+    <Authors>scadex.io</Authors>
+    <PackageProjectUrl>https://scadex.io</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/scadex-io/driver-modbus</RepositoryUrl>
+    <IsPackable>false</IsPackable>
+    <!-- Each module versions itself: module.json is the single source of truth. -->
+    <Version Condition="Exists('$(MSBuildProjectDirectory)/module.json')">$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/module.json')), '"version"\s*:\s*"([^"]+)"').Groups[1].Value)</Version>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <!-- The Scadex.Sdk package this module is built and tested against when there is no ../../sdk checkout (a gateway checkout has one). -->
+    <ScadexSdkVersion>1.7.0</ScadexSdkVersion>
+  </PropertyGroup>
+
+</Project>

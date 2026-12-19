@@ -1,0 +1,28 @@
+<Project>
+
+  <!--
+    Every module builds the way a third party's would: against the SDK contract only, which the host supplies at runtime, so it is
+    never copied to the output. Inside a gateway checkout (this folder is modules/<name> there) that is the checked-out SDK source;
+    on its own it is the Scadex.Sdk package at ScadexSdkVersion, restored from whichever feed you point at (see README.md).
+  -->
+  <Choose>
+    <When Condition="Exists('$(MSBuildThisFileDirectory)../../sdk/Scadex.Sdk/Scadex.Sdk.csproj')">
+      <ItemGroup>
+        <ProjectReference Include="$(MSBuildThisFileDirectory)../../sdk/Scadex.Sdk/Scadex.Sdk.csproj" Private="false" ExcludeAssets="runtime" />
+        <ProjectReference Include="$(MSBuildThisFileDirectory)../../sdk/Scadex.Sdk.AspNetCore/Scadex.Sdk.AspNetCore.csproj" Private="false" ExcludeAssets="runtime" />
+      </ItemGroup>
+    </When>
+    <Otherwise>
+      <ItemGroup>
+        <PackageReference Include="Scadex.Sdk" ExcludeAssets="runtime" />
+        <PackageReference Include="Scadex.Sdk.AspNetCore" ExcludeAssets="runtime" />
+      </ItemGroup>
+    </Otherwise>
+  </Choose>
+
+  <ItemGroup>
+    <None Update="module.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="LICENSE" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

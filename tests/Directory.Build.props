@@ -1,0 +1,13 @@
+<Project>
+
+  <!-- The module's own settings (target framework, SDK version, ...), then what a test project does differently. -->
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- Only a module that a gateway loads is a plug-in; a test project is an ordinary assembly. -->
+    <EnableDynamicLoading>false</EnableDynamicLoading>
+  </PropertyGroup>
+
+</Project>

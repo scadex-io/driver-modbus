@@ -1,0 +1,23 @@
+<Project>
+
+  <!--
+    The module's Directory.Build.targets leaves the SDK out of its output, because the gateway supplies it; a test host has no gateway,
+    so here the contract is copied beside the tests. Inside a gateway checkout (this folder is modules/<name>/tests there) it is the
+    checked-out source, on its own it is the Scadex.Sdk package.
+  -->
+  <Choose>
+    <When Condition="Exists('$(MSBuildThisFileDirectory)../../../sdk/Scadex.Sdk/Scadex.Sdk.csproj')">
+      <ItemGroup>
+        <ProjectReference Include="$(MSBuildThisFileDirectory)../../../sdk/Scadex.Sdk/Scadex.Sdk.csproj" />
+        <ProjectReference Include="$(MSBuildThisFileDirectory)../../../sdk/Scadex.Sdk.AspNetCore/Scadex.Sdk.AspNetCore.csproj" />
+      </ItemGroup>
+    </When>
+    <Otherwise>
+      <ItemGroup>
+        <PackageReference Include="Scadex.Sdk" />
+        <PackageReference Include="Scadex.Sdk.AspNetCore" />
+      </ItemGroup>
+    </Otherwise>
+  </Choose>
+
+</Project>

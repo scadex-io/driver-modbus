@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Scadex.Core.Tests" />
+    <InternalsVisibleTo Include="Scadex.Modules.Modbus.Tests" />
+  </ItemGroup>
+
+  <!-- tests/ is a project of its own: keep its sources, and the obj/ of its build, out of the module. -->
+  <ItemGroup>
+    <Compile Remove="tests/**" />
+    <EmbeddedResource Remove="tests/**" />
+    <None Remove="tests/**" />
+  </ItemGroup>
+
+</Project>

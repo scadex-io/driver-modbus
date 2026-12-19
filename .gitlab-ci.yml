@@ -1,0 +1,19 @@
+# Builds the module and runs its tests on their own, against the Scadex.Sdk package from the sdk project's package registry.
+# The feed is the sdk project (88978140), by id: the NuGet endpoint does not take a project path.
+# The sdk project must allow this one in its CI/CD job token allowlist (Settings > CI/CD > Job token permissions).
+.dotnet:
+  image: mcr.microsoft.com/dotnet/sdk:10.0.403
+  variables:
+    SDK_FEED: "${CI_API_V4_URL}/projects/88978140/packages/nuget/index.json"
+  before_script:
+    - dotnet nuget add source "$SDK_FEED" --name scadex-sdk --username gitlab-ci-token --password "$CI_JOB_TOKEN" --store-password-in-clear-text
+
+build:
+  extends: .dotnet
+  script:
+    - dotnet build --configuration Release
+
+test:
+  extends: .dotnet
+  script:
+    - dotnet test tests/Scadex.Modules.Modbus.Tests --configuration Release

@@ -1,0 +1,18 @@
+<Project>
+
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The module contract: used only when there is no ../../sdk checkout. -->
+    <PackageVersion Include="Scadex.Sdk" Version="$(ScadexSdkVersion)" />
+    <PackageVersion Include="Scadex.Sdk.AspNetCore" Version="$(ScadexSdkVersion)" />
+
+    <!-- The tests (tests/): copied from the gateway's, keep them in step. -->
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.8.1" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
+  </ItemGroup>
+
+</Project>
