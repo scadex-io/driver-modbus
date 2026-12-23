@@ -104,7 +104,8 @@ public sealed class ModbusLinkTests
         await using var link = new ModbusLink(Config(device.Port), tags, NullLogger.Instance);
         link.Start();
 
-        Assert.True(await UntilAsync(() => tags.Latest(speed) is not null && tags.Latest(temperature) is not null && tags.Latest(run) is not null));
+        // Until the link is up a tag says so, as bad: what counts here is the first value that was read.
+        Assert.True(await UntilAsync(() => new[] { speed, temperature, run }.All(tag => tags.Latest(tag)?.Quality.Code == ScadexQualityCode.Good)));
         Assert.Equal(Long(1500), tags.Latest(speed)!.Value);
         Assert.Equal(ScadexQualityCode.Good, tags.Latest(speed)!.Quality.Code);
         Assert.Equal(true, tags.Latest(run)!.Value.Value);
@@ -223,7 +224,7 @@ public sealed class ModbusLinkTests
         await using var link = new ModbusLink(Config(device.Port), tags, NullLogger.Instance);
         link.Start();
 
-        Assert.True(await UntilAsync(() => tags.Latest(good) is not null && tags.Latest(bad) is not null));
+        Assert.True(await UntilAsync(() => tags.Latest(good) is not null && tags.Latest(bad)?.Quality.Detail?.Contains("not a Modbus area") == true));
         Assert.Contains("not a Modbus area", tags.Latest(bad)!.Quality.Detail);
         Assert.Equal(ScadexQualityCode.Bad, tags.Latest(bad)!.Quality.Code);
         Assert.Null(tags.Latest(disabled));
